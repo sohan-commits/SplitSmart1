@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('dashboard') }}">&larr; Back</a></p>
+<h2>{{ group.name }}</h2>
+<p class="muted">Total spent: <strong>₹{{ "%.2f"|format(total) }}</strong></p>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <h3>Balances</h3>
+      <ul class="plain">
+        {% for b in balances %}
+          <li>{{ b.name }}:
+            {% if b.amount > 0 %}<span class="chip owed">gets ₹{{ "%.2f"|format(b.amount) }}</span>
+            {% elif b.amount < 0 %}<span class="chip owe">owes ₹{{ "%.2f"|format(-b.amount) }}</span>
+            {% else %}<span class="chip settled">settled</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Members</h3>
+      <p>{% for m in members %}<span class="chip settled">{{ m.username }}</span> {% endfor %}</p>
+      <form method="post" action="{{ url_for('add_member', group_id=group.id) }}" class="inline">
+        <input name="identifier" placeholder="Username or email" required>
+        <button class="btn" type="submit">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Add expense (equal split)</h3>
+    <form method="post" action="{{ url_for('add_expense', group_id=group.id) }}">
+      <label>Description</label>
+      <input name="description" required>
+      <label>Amount (₹)</label>
+      <input type="number" step="0.01" min="0.01" name="amount" required>
+      <label>Category</label>
+      <select name="category">
+        <option>General</option><option>Food</option><option>Travel</option>
+        <option>Rent</option><option>Utilities</option><option>Entertainment</option>
+      </select>
+      <label>Date</label>
+      <input type="date" name="expense_date">
+      <label>Paid by</label>
+      <select name="paid_by">
+        {% for m in members %}
+          <option value="{{ m.id }}" {% if m.id == g.user.id %}selected{% endif %}>{{ m.username }}</option>
+        {% endfor %}
+      </select>
+      <label>Split between</label>
+      <div class="checks">
+        {% for m in members %}
+          <label class="check"><input type="checkbox" name="participants" value="{{ m.id }}" checked> {{ m.username }}</label>
+        {% endfor %}
+      </div>
+      <button class="btn" type="submit">Add expense</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Expenses</h3>
+  {% if expenses %}
+  <table>
+    <tr><th>Date</th><th>Description</th><th>Category</th><th>Paid by</th><th>Amount</th></tr>
+    {% for e in expenses %}
+    <tr><td>{{ e.expense_date }}</td><td>{{ e.description }}</td><td>{{ e.category }}</td>
+        <td>{{ e.payer }}</td><td>₹{{ "%.2f"|format(e.amount) }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No expenses yet.</p>{% endif %}
+</div>
+{% endblock %}
