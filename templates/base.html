@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SplitSmart</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -11,24 +12,31 @@
     <a class="brand" href="{{ url_for('home') }}">Split<span>Smart</span></a>
     <div class="nav-links">
       {% if g.user %}
-        <span class="hello">Hi, {{ g.user.username }}</span>
         <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}">Logout ({{ g.user.username }})</a>
       {% else %}
         <a href="{{ url_for('login') }}">Login</a>
         <a href="{{ url_for('register') }}">Register</a>
       {% endif %}
+      <button id="themeBtn" class="theme" type="button" title="Toggle theme">&#9680;</button>
     </div>
   </nav>
   <main class="container">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
         <div class="alert {{ category }}">{{ message }}
-          <button class="close" onclick="this.parentElement.remove()">&times;</button>
-        </div>
+          <button class="close" onclick="this.parentElement.remove()">&times;</button></div>
       {% endfor %}
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
+  <script>
+    document.getElementById("themeBtn").onclick = function () {
+      var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = t; localStorage.setItem("theme", t);
+    };
+  </script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>
