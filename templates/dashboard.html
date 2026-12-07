@@ -5,33 +5,19 @@
   <div class="stat owed"><small>You are owed</small><strong>₹{{ "%.2f"|format(total_owed) }}</strong></div>
   <div class="stat owe"><small>You owe</small><strong>₹{{ "%.2f"|format(total_owe) }}</strong></div>
 </div>
-
-<div class="card">
-  <h3>Create a group</h3>
+<div class="card"><h3>Create a group</h3>
   <form method="post" action="{{ url_for('create_group') }}" class="inline">
     <input name="name" placeholder="e.g. Goa Trip, Flat 302" required>
     <button class="btn" type="submit">Create</button>
-  </form>
-</div>
-
+  </form></div>
 <h3>Your groups</h3>
-{% if cards %}
-<div class="grid">
+{% if cards %}<div class="grid">
   {% for c in cards %}
   <a class="group-card" href="{{ url_for('group_detail', group_id=c.id) }}">
-    <h4>{{ c.name }}</h4>
-    <p class="muted">{{ c.members|join(", ") }}</p>
-    {% if c.balance > 0 %}
-      <span class="chip owed">You are owed ₹{{ "%.2f"|format(c.balance) }}</span>
-    {% elif c.balance < 0 %}
-      <span class="chip owe">You owe ₹{{ "%.2f"|format(-c.balance) }}</span>
-    {% else %}
-      <span class="chip settled">Settled up</span>
-    {% endif %}
-  </a>
-  {% endfor %}
-</div>
-{% else %}
-  <p class="muted">No groups yet. Create one above to get started.</p>
-{% endif %}
+    <h4>{{ c.name }}</h4><p class="muted">{{ c.members|join(", ") }}</p>
+    {% if c.balance > 0 %}<span class="chip owed">You are owed ₹{{ "%.2f"|format(c.balance) }}</span>
+    {% elif c.balance < 0 %}<span class="chip owe">You owe ₹{{ "%.2f"|format(-c.balance) }}</span>
+    {% else %}<span class="chip settled">Settled up</span>{% endif %}
+  </a>{% endfor %}</div>
+{% else %}<p class="muted">No groups yet. Create one above.</p>{% endif %}
 {% endblock %}
