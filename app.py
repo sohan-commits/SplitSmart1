@@ -57,7 +57,7 @@ def register():
         email = request.form["email"].strip().lower()
         password = request.form["password"]
         if not username or not email or len(password) < 6:
-            flash("Fill all fields. Password needs at least 6 characters.", "error")
+            flash("Fill all fields. Password needs 8 characters.", "error")
         else:
             try:
                 db = get_db()
