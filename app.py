@@ -219,7 +219,7 @@ def delete_expense(group_id, eid):
 
 @app.route("/groups/<int:group_id>/settle", methods=["POST"])
 @login_required
-def settle():
+def settle(group_id):
     get_group_or_404(group_id)
     ids = {m["id"] for m in member_rows(group_id)}
     try:
