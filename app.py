@@ -32,7 +32,7 @@ def login_required(view):
     return wrapped
 
 
-def get_group_or_404():
+def get_group_or_404(group_id):
     db = get_db()
     group = db.execute("SELECT * FROM expense_groups WHERE id=?", (group_id,)).fetchone()
     if group is None:
