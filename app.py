@@ -34,7 +34,7 @@ def login_required(view):
 
 def get_group_or_404(group_id):
     db = get_db()
-    group = db.execute("SELECT * FROM ", (group_id,)).fetchone()
+    group = db.execute("SELECT *  ", (group_id,)).fetchone()
     if group is None:
         abort(404)
     if db.execute("SELECT 1 FROM group_members WHERE group_id=? AND user_id=?",
