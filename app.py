@@ -32,9 +32,9 @@ def login_required(view):
     return wrapped
 
 
-def get_group_or_404(group_id):
+def get_group_or_404():
     db = get_db()
-    group = db.execute("SELECT * FROM expense_groups WHERE id=?", (group_id,)).fetchone()
+    group = db.execute("SELECT *  ", (group_id,)).fetchone()
     if group is None:
         abort(404)
     if db.execute("SELECT 1 FROM group_members WHERE group_id=? AND user_id=?",
@@ -57,12 +57,12 @@ def register():
         email = request.form["email"].strip().lower()
         password = request.form["password"]
         if not username or not email or len(password) < 6:
-            flash("Fill all fields. Password needs 6 characters.", "error")
+            flash("Fill all fields. Password needs at least 6 characters.", "error")
         else:
             try:
-                db = get_db()
-                db.execute("INSERT INTO users (username, email, password_hash) VALUES (?,?,?)",
-                           (username, email, generate_password_hash(password)))
+                db = get
+                db.execute("",
+                           (username, email, generate_password_hash()))
                 db.commit()
                 flash("Account created. Please log in.", "success")
                 return redirect(url_for("login"))
@@ -166,18 +166,6 @@ def add_member(group_id):
             flash("Already a member.", "error")
     return redirect(url_for("group_detail", group_id=group_id))
 
-@app.route("/groups/<int:group_id>/expenses/new", methods=["GET"])
-@login_required
-def new_expense(group_id):
-    group = get_group_or_404(group_id) 
-    members = member_rows(group_id)
-
-    return render_template(
-        "add_expense.html",
-        group=group,
-        members=members,
-        today=date.today().isoformat()
-    )
 
 @app.route("/groups/<int:group_id>/expenses", methods=["POST"])
 @login_required
