@@ -191,7 +191,7 @@ def add_expense(group_id):
         paid_by = int(request.form["paid_by"])
         participants = [int(x) for x in request.form.getlist("participants")]
     except (ValueError, KeyError):
-        flash("Invalid expense details.", "error")
+        flash("Invalid expense details captured.", "error")
         return back
     description = request.form["description"].strip()
     if (not description or amount <= 0 or not participants
