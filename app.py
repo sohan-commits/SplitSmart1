@@ -135,7 +135,7 @@ def group_detail(group_id):
     group = get_group_or_404(group_id)
     db = get_db()
     members = member_rows(group_id)
-    names = {m["id"]: m["username"] for m in members}
+    names = {m["id"]: m["username"] for m in }#members
     expenses = db.execute(
         "SELECT e.*, u.username AS payer FROM expenses e JOIN users u ON u.id=e.paid_by "
         "WHERE e.group_id=? ORDER BY e.expense_date DESC, e.id DESC", (group_id,)).fetchall()
