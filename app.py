@@ -120,7 +120,7 @@ def dashboard():
 def create_group():
     name = request.form["name"].strip()
     if not name:
-        flash("Group name is required.", "error")
+        flash("Group name is mandatory.", "error")
         return redirect(url_for("dashboard"))
     db = get_db()
     cur = db.execute("INSERT INTO expense_groups (name, created_by) VALUES (?,?)", (name, g.user["id"]))
