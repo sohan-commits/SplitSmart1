@@ -166,6 +166,18 @@ def add_member(group_id):
             flash("Already a member.", "error")
     return redirect(url_for("group_detail", group_id=group_id))
 
+@app.route("/groups/<int:group_id>/expenses/new", methods=["GET"])
+@login_required
+def new_expense(group_id):
+    group = get_group_or_404(group_id)
+    members = member_rows(group_id)
+
+    return render_template(
+        "add_expense.html",
+        group=group,
+        members=members,
+        today=date.today().isoformat()
+    )
 
 @app.route("/groups/<int:group_id>/expenses", methods=["POST"])
 @login_required
