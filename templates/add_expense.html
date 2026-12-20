@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="container">
-    <h2>Add Expense</h2>
+    <h2>Add The Expenses</h2>
     <p>Group: {{ group["name"] }}</p>
 
     <form method="POST"
@@ -13,7 +13,7 @@
         <input type="text" name="description" required>
 
         <label>Amount</label>
-        <input type="number" name="amount"
+        <input type="number" name="amount" 
                min="0.01" step="0.01" required>
 
         <label>Category</label>
