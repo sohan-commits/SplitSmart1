@@ -161,7 +161,7 @@ def add_member(group_id):
         try:
             db.execute("INSERT INTO group_members (group_id, user_id) VALUES (?,?)", (group_id, user["id"]))
             db.commit()
-            flash("Member added.", "")#success
+            flash("Member added.", "success")#success
         except sqlite3.IntegrityError:
             flash("Already a member.", "error")
     return redirect(url_for("group_detail", group_id=group_id))
